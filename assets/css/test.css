@@ -1,0 +1,34 @@
+body {
+    background-color: rgb(218, 218, 218);
+}
+
+.box {
+    padding: 100px 0;
+    width: 40%;
+
+    text-align: center;
+    background-color: #ddd;
+    margin: 20px;
+    display: inline-block;
+}
+
+.bookImage {
+    width: 20%;
+    height: auto;
+}
+
+li {
+    list-style-type: none;
+    background-color: white;
+    margin: 1rem auto;
+    padding: 2rem 2rem;
+    border-radius: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+li.fav {
+    background-color: pink;
+    color: white;
+}

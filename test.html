@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Vue JS</title>
+    <link href="assets/css/test.css" rel="stylesheet">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script type="module" src="assets/js/test.js"></script>
+</head>
+<body>
+
+    <div id="app">
+        <p>{{ fullMessage }}</p>
+     
+        <p>{{ greet(' afternoon') }}</p>
+        <a v-bind:href="website">Canva</a>
+        <br>
+        <br>
+        <input type="text" v-bind:value="name">
+        <p v-html="websiteTag"></p>
+
+        <button v-on:click="add">Add a year</button>
+        <button v-on:click="substract">Substract a Year</button>
+        <p>My age is {{ age }}</p>
+    </div>
+ 
+
+
+
+
+
+
+
+
+    <div id="secondApp">
+        <div v-if="showBooks">
+
+            
+            
+                
+                <ul>
+                    <li v-for="book in filteredBooks" :class="{ fav: book.isFav }" v-on:click="toggleFav(book)">
+                        <img :src="book.img" :alt="book.title" class="bookImage">
+                        <h3>{{ book.title }}</h3>
+                        <p>{{ book.author }}</p>
+                    </li>
+                </ul> 
+            
+        </div>
+
+        <button v-on:click="toggleShowBooks">
+            <span v-if="showBooks">Hide books</span>
+            <span v-else>Show books</span>
+        </button>
+
+      
+        
+        <button v-on:click="changeTitle">Change Title</button>
+        <br>
+        
+        <br>
+        <div v-show="showBooks">Currently showing books</div>
+        
+        <br>
+
+        <a v-bind:href="url">George R R Martin</a>
+
+        <br>
+
+
+        <div class="box" v-on:mouseover="handleEvent($event, 5)">Mouse over</div>
+        <div class="box" v-on:mouseleave="hanldleEvent">Mouse leave</div>
+        <div class="box" v-on:dblclick="handleEvent">Double click</div>
+        <div class="box" v-on:mousemove="handleMousemove">Position {{ x }} {{ y }}</div>
+
+        
+    </div>
+
+
+<!--<div>
+        <h1>Hello, Vue</h1>
+        <p>Welcome to the wonderful world of Vue</p>
+    </div>
+-->
+    
+
+</body>
+</html>
