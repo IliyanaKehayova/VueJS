@@ -3,22 +3,33 @@
 <template>
   <div>
     <h1>{{ title }}</h1>
+
+    <Modal v-if="showModal" :header="header" :text="text" theme="sale" @close="toggleModal"/>
+    <br>
     <br />
     <input type="text" ref="name" />
-    <br>
+    <br><br>
+
     <button @click="handleClick">Click me</button>
-    
+
+    <button @click="toggleModal">Open Modal</button>
   </div>
 </template>
 
 
 
 <script>
+import Modal from './components/Modal.vue'
+
 export default {
   name: 'App',
+  components: { Modal },
   data() {
     return {
-      title: 'My first App :)',
+      title: 'My first Vue.js App :)',
+      header: 'Sign up for the giveaway',
+      text: 'Grab your ninja swag for half price',
+      showModal: false
     }
   },
 
@@ -27,17 +38,31 @@ export default {
       console.log(this.$refs.name)
       this.$refs.name.classList.add('active')
       this.$refs.name.focus()
-    }
+    },
+    toggleModal(){
+      this.showModal = !this.showModal
+    },
+    
   },
 }
 </script>
 
 
-<style scoped>
+<style>
+#app {
+  font-family: Avenir, Halvetica, Arial, sans-serif;
+  text-align: center;
+  color: #ffffff;
+  margin-top: 60px;
+}
+
 h1 {
   border-bottom: 1px solid white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   display: inline-block;
-  text-align: left;
+  text-align: center;
+ 
 }
 
 header {
