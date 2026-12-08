@@ -24,11 +24,18 @@ const blockLeave = () => {
 <template>
   <body>
     <span>👋🏻</span>
-    <h1>Hi, my name is {{ name }}</h1>
-    <a target="_blank">
-      <button>Click to visit my favourite website! If you can...</button>
+    <h1>
+      Hi, my name is
+      <a v-on:click.prevent="blockLeave()" v-bind:href="href + '/@' + username" target="_blank">{{
+        name
+      }}</a>
+    </h1>
+    <a v-bind:href="href" target="_blank">
+      <button v-bind:disabled="disabled">Click to visit my favourite website! If you can...</button>
     </a>
-    <h2>I have been coding for 100 years</h2>
-    <h3>Today is 29 February 1993</h3>
+    <h2 v-on:[event]="coding_years++">
+      {{ coding_years > 0 ? `I have been coding for ${coding_years} years` : 'I am a newbie!' }}
+    </h2>
+    <h3>Today is {{ getFormattedDate(new Date()) }}</h3>
   </body>
 </template>
