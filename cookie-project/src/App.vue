@@ -4,6 +4,7 @@ import Header from './assets/components/Header.vue'
 import RecipeCard from './assets/components/RecipeCard.vue'
 import recipes from './assets/data.js'
 import Banner from './assets/components/Banner.vue'
+import Button from './assets/components/Button.vue'
 </script>
 
 <template>
@@ -14,34 +15,17 @@ import Banner from './assets/components/Banner.vue'
   <main>
     <RecipeCard v-for="recipe in recipes" :key="recipe.title" :recipe="recipe" />
   </main>
+  <Button>Load more</Button>
   <Footer />
 </template>
 
 <style scoped>
-/* BUTTON STYLES */
-button {
-  cursor: pointer;
-  background: #d17862;
-  color: white;
-  font-weight: bold;
-  border: 0;
-  border-radius: 5px;
-  padding: 5px 15px;
-  font-size: 1rem;
-  transition: transform 0.2s;
-  margin: 10px 0;
-}
-button:hover {
-  transform: scale(1.05);
-}
-/* ----------------- */
-
 /* RECIPE LIST STYLES */
 main {
   padding: 10px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
+  gap: 3rem;
   background: white;
 }
 

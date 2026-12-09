@@ -9,8 +9,17 @@ const isImage = ref(true)
 
 <template>
   <section class="recipe-card">
-    <RecipeCardImage v-on:click="isImage = false" v-if="isImage" v-bind:recipe="recipe" />
-    <RecipeCardQuickview v-else v-bind:recipe="recipe" />
+    <!---
+    <RecipeCardImage v-if="isImage" v-on:click="isImage = false" v-bind:recipe="recipe" />
+    <RecipeCardQuickview v-on:to-image="isImage = true" v-else v-bind:recipe="recipe" />
+  -->
+
+    <component
+      v-bind:is="isImage ? RecipeCardImage : RecipeCardQuickview"
+      v-bind:recipe="recipe"
+      v-on:to-image="isImage = true"
+      v-on:to-quickview="isImage = false"
+    />
   </section>
 </template>
 

@@ -3,7 +3,12 @@ defineProps(['recipe'])
 </script>
 
 <template>
-  <img class="recipe-card-image" :src="'/photos/' + recipe.image" :alt="recipe.title" />
+  <img
+    v-on:click="$emit('to-quickview')"
+    class="recipe-card-image"
+    :src="'/photos/' + recipe.image"
+    :alt="recipe.title"
+  />
 </template>
 
 <style scoped>
@@ -11,8 +16,8 @@ defineProps(['recipe'])
 .recipe-card-image {
   display: block;
   aspect-ratio: 1/1;
-  width: 27rem;
-  height: 27rem;
+  width: 100%;
+  height: auto;
   object-fit: cover;
   border-radius: 5px;
   cursor: pointer;
