@@ -3,6 +3,7 @@ const name = defineModel('name')
 const level = defineModel('level')
 const bio = defineModel('bio')
 const job = defineModel('job')
+const race = defineModel('race')
 </script>
 
 <template>
@@ -18,7 +19,7 @@ const job = defineModel('job')
     </section>
     <section>
       <label>Job:</label>
-      <select id="job" v-model="[]">
+      <select v-model="job">
         <option value="fighter">Fighter</option>
         <option value="ranger">Ranger</option>
         <option value="sorcerer">Sorcerer</option>
@@ -26,11 +27,11 @@ const job = defineModel('job')
     </section>
     <section>
       <label>Race:</label>
-      <input type="radio" name="race" id="human" value="human" />
+      <input v-model="race" type="radio" name="race" id="human" value="human" />
       <label for="human">Human</label>
-      <input type="radio" name="race" id="elf" value="elf" />
+      <input v-model="race" type="radio" name="race" id="elf" value="elf" />
       <label for="elf">Elf</label>
-      <input type="radio" name="race" id="orc" value="orc" />
+      <input v-model="race" type="radio" name="race" id="orc" value="orc" />
       <label for="orc">Orc</label>
     </section>
     <section>

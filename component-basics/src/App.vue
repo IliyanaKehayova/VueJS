@@ -37,7 +37,13 @@ const respawn = () => {
     <button @click="respawn">Respawn?</button>
   </section>
 
-  <EditForm v-model:level="level" v-model:bio="bio" v-model:name="name" />
+  <EditForm
+    v-model:level.number="level"
+    v-model:bio="bio"
+    v-model:name.trim="name"
+    v-model:job="job"
+    v-model:race="race"
+  />
 </template>
 
 <style scoped>
